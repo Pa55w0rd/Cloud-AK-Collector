@@ -35,14 +35,14 @@ pip install -r requirements.txt
 # 多云账号配置
 accounts:
   # 华为云账号
-  - name: "华为云-xiaohei"
+  - name: "华为云-生成"
     cloud_type: "huaweicloud"
     enabled: true  # 是否启用此账号
     ak: "你的AK"
     sk: "你的SK"
     
   # 阿里云账号
-  - name: "阿里云-test"
+  - name: "阿里云-生成"
     cloud_type: "aliyun"
     enabled: true
     ak: "你的AK"
@@ -98,20 +98,20 @@ python authing_get_app_info.py
 多云用户AK信息汇总
 ================================================================================
 
-[华为云-xiaohei] - huaweicloud
+[华为云-生产] - huaweicloud
 --------------------------------------------------------------------------------
   正在获取用户列表...
     已获取 5 个用户
   正在获取用户AK信息...
-    ✓ 华为云-xiaohei | GWHKFUSW9HXK7QG7CLJ7 | user1
-    ✓ 华为云-xiaohei | QRSTUVWXYZ0123456789 | user2
+    ✓ 华为云-生产 | GWHKFUSW9HXK7QG7CLJ7 | user1
+    ✓ 华为云-生产 | QRSTUVWXYZ0123456789 | user2
 
-[阿里云-test] - aliyun
+[阿里云-生产] - aliyun
 --------------------------------------------------------------------------------
   正在获取用户列表...
     已获取 3 个用户（总计: 3）
   正在获取用户AK信息...
-    ✓ 阿里云-test | LTAI5tAbCdEfGhIjKlMn | test@example.com
+    ✓ 阿里云-生产 | LTAI5tAbCdEfGhIjKlMn | test@example.com
 
 ================================================================================
 扫描完成
@@ -141,12 +141,12 @@ output/all_cloud_ak_20251104_120000.txt
 
 华为云:
 --------------------------------------------------------------------------------
-华为云-xiaohei | GWHKFUSW9HXK7QG7CLJ7 | user1
-华为云-xiaohei | QRSTUVWXYZ0123456789 | user2
+华为云-生产 | GWHKFUSW9HXK7QG7CLJ7 | user1
+华为云-生产 | QRSTUVWXYZ0123456789 | user2
 
 阿里云:
 --------------------------------------------------------------------------------
-阿里云-test | LTAI5tAbCdEfGhIjKlMn | test@example.com
+阿里云-生产 | LTAI5tAbCdEfGhIjKlMn | test@example.com
 
 ================================================================================
 共找到 3 个AccessKey
