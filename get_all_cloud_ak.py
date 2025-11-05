@@ -474,13 +474,21 @@ def main():
     
     # 将结果写入文件（只写入有AK的记录）
     if all_results:
+        # 生成 SecretGuard 监控格式文件
         with open(output_file, 'w', encoding='utf-8') as f:
-            f.write("=" * 80 + "\n")
-            f.write("多云用户AK信息汇总\n")
-            f.write(f"生成时间：{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
-            f.write("=" * 80 + "\n\n")
+            f.write("# SecretGuard 密钥监控清单\n")
+            f.write(f"# 从云平台批量收集\n")
+            f.write(f"# 生成时间: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+            f.write(f"# 格式: 密钥类型|密钥值|备注\n")
+            f.write("#\n")
+            f.write("# 支持的密钥类型:\n")
+            f.write("#   huaweicloud_ak  - 华为云 AccessKey\n")
+            f.write("#   aliyun_ak       - 阿里云 AccessKey\n")
+            f.write("#   authing_app     - Authing 应用ID\n")
+            f.write("#   cloud_ak        - 其他云平台 AccessKey\n")
+            f.write("#\n\n")
             
-            # 按云平台分组显示
+            # 按云平台分组统计
             clouds = {}
             for result in all_results:
                 cloud = result['cloud']
@@ -488,27 +496,49 @@ def main():
                     clouds[cloud] = []
                 clouds[cloud].append(result)
             
+            # 写入统计信息作为注释
+            f.write(f"# 统计信息:\n")
+            f.write(f"# 总数量: {len(all_results)}\n")
             for cloud, results in clouds.items():
-                f.write(f"\n{cloud}:\n")
-                f.write("-" * 80 + "\n")
+                f.write(f"#   {cloud}: {len(results)} 个\n")
+            f.write("#\n\n")
+            
+            # 按云平台分组写入
+            for cloud, results in clouds.items():
+                f.write(f"# === {cloud} ===\n")
                 for result in results:
+                    account = result['account']
+                    
+                    # 确定密钥类型
+                    if '华为云' in account or cloud == '华为云':
+                        secret_type = 'huaweicloud_ak'
+                    elif '阿里云' in account or cloud == '阿里云':
+                        secret_type = 'aliyun_ak'
+                    elif 'Authing' in account or cloud == 'Authing':
+                        secret_type = 'authing_app'
+                    else:
+                        secret_type = 'cloud_ak'
+                    
                     # Authing使用不同的字段
                     if cloud == 'Authing':
-                        line = f"{result['account']} | {result['app_id']} | {result['app_name']}\n"
+                        secret_value = result['app_id']
+                        note = f"{account} - {result['app_name']}"
                     else:
-                        line = f"{result['account']} | {result['ak']} | {result['username']}\n"
-                    f.write(line)
-            
-            f.write("\n" + "=" * 80 + "\n")
-            f.write(f"共找到 {len(all_results)} 个AccessKey\n")
-            for cloud, results in clouds.items():
-                f.write(f"  {cloud}: {len(results)} 个\n")
-            f.write("=" * 80 + "\n")
+                        secret_value = result['ak']
+                        note = f"{account} - {result['username']}"
+                    
+                    # 写入监控格式：密钥类型|密钥值|备注
+                    f.write(f"{secret_type}|{secret_value}|{note}\n")
+                f.write("\n")
         
-        print(f"✓ 结果已保存到文件: {output_file}")
+        print(f"✓ 结果已保存: {output_file}")
         print(f"✓ 共找到 {len(all_results)} 个AccessKey")
         for cloud, results in clouds.items():
             print(f"  - {cloud}: {len(results)} 个")
+        print()
+        print(f"💡 提示:")
+        print(f"   可直接用于 SecretGuard 监控:")
+        print(f"   cp {output_file} ../secrets_to_monitor.txt")
     else:
         print("未找到任何AccessKey")
 

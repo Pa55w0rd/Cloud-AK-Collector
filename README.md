@@ -117,42 +117,63 @@ python authing_get_app_info.py
 扫描完成
 ================================================================================
 
-✓ 结果已保存到文件: output/all_cloud_ak_20251104_120000.txt
+✓ 结果已保存: output/all_cloud_ak_20251104_120000.txt
 ✓ 共找到 3 个AccessKey
   - 华为云: 2 个
   - 阿里云: 1 个
+
+💡 提示:
+   可直接用于 SecretGuard 监控:
+   cp output/all_cloud_ak_20251104_120000.txt ../secrets_to_monitor.txt
 ```
 
-### 文件输出示例
+### 文件输出格式
 
-结果会自动保存到 `output/` 目录下，文件名包含时间戳：
+工具输出符合 **SecretGuard 密钥清单格式**，可直接用于监控。
 
-```
-output/all_cloud_ak_20251104_120000.txt
-```
+文件名：`output/all_cloud_ak_YYYYMMDD_HHMMSS.txt`
 
-文件内容格式：
+内容格式：
 
 ```
-================================================================================
-多云用户AK信息汇总
-生成时间：2025-11-04 12:00:00
-================================================================================
+# SecretGuard 密钥监控清单
+# 从云平台批量收集
+# 生成时间: 2025-11-04 12:00:00
+# 格式: 密钥类型|密钥值|备注
+#
+# 支持的密钥类型:
+#   huaweicloud_ak  - 华为云 AccessKey
+#   aliyun_ak       - 阿里云 AccessKey
+#   authing_app     - Authing 应用ID
+#   cloud_ak        - 其他云平台 AccessKey
+#
 
-华为云:
---------------------------------------------------------------------------------
-华为云-生产 | GWHKFUSW9HXK7QG7CLJ7 | user1
-华为云-生产 | QRSTUVWXYZ0123456789 | user2
+# 统计信息:
+# 总数量: 4
+#   华为云: 2 个
+#   阿里云: 1 个
+#   Authing: 1 个
+#
 
-阿里云:
---------------------------------------------------------------------------------
-阿里云-生产 | LTAI5tAbCdEfGhIjKlMn | test@example.com
+# === 华为云 ===
+huaweicloud_ak|GWHKFUSW9HXK7QG7CLJ7|华为云-生产 - user1
+huaweicloud_ak|QRSTUVWXYZ0123456789|华为云-生产 - user2
 
-================================================================================
-共找到 3 个AccessKey
-  华为云: 2 个
-  阿里云: 1 个
-================================================================================
+# === 阿里云 ===
+aliyun_ak|LTAI5tAbCdEfGhIjKlMn|阿里云-生产 - test@example.com
+
+# === Authing ===
+authing_app|62a1b2c3d4e5f6789012|Authing生产 - 应用名称
+```
+
+**使用方式**：
+
+```bash
+# 直接复制为 SecretGuard 监控清单
+cp output/all_cloud_ak_20251104_120000.txt ../secrets_to_monitor.txt
+
+# 或追加到现有清单
+cat output/all_cloud_ak_20251104_120000.txt >> ../secrets_to_monitor.txt
 ```
 
 ## API参考
