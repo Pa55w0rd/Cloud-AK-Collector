@@ -1,0 +1,22 @@
+# 配置文件（包含敏感信息）
+config.yaml
+
+# 输出目录
+output/
+*.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 日志
+*.log
+

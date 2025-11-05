@@ -1,0 +1,44 @@
+# 多云账号配置示例
+# 复制此文件为 config.yaml 并填入真实的凭证信息
+
+# cloud_type 支持: huaweicloud, aliyun, authing
+# enabled: true/false 控制是否扫描该账号（默认为true）
+# 如果不指定 cloud_type，默认为 huaweicloud
+
+accounts:
+  # 华为云账号示例
+  - name: "华为云-账号1"
+    cloud_type: "huaweicloud"
+    enabled: true
+    ak: "your_huawei_ak_here"
+    sk: "your_huawei_sk_here"
+    
+  - name: "华为云-账号2"
+    cloud_type: "huaweicloud"
+    enabled: false  # 设置为false可暂时禁用此账号
+    ak: "your_huawei_ak_here"
+    sk: "your_huawei_sk_here"
+  
+  # 阿里云账号示例
+  - name: "阿里云-账号1"
+    cloud_type: "aliyun"
+    enabled: true
+    ak: "your_aliyun_ak_here"
+    sk: "your_aliyun_sk_here"
+  
+  # Authing账号示例（配置格式不同）
+  - name: "Authing-生产"
+    cloud_type: "authing"
+    enabled: true
+    user_pool_id: "your_user_pool_id"
+    secret: "your_secret"
+    host: "https://your-domain.authing.cn"
+
+# 注意事项：
+# 1. 请确保使用的凭证具有相应的管理权限
+# 2. 华为云需要 iam:users:list 和 iam:credentials:list 权限
+# 3. 阿里云需要 ram:ListUsers 和 ram:ListAccessKeys 权限
+# 4. Authing需要应用管理权限
+# 5. 请勿将包含真实凭证的config.yaml文件提交到代码仓库
+# 6. 使用enabled字段可以灵活控制要扫描的账号
+
